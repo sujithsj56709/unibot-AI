@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIbot - Futuristic AI University Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #b967ff;
+            --neon-pink: #ff2a6d;
+            --dark-bg: #0a0e17;
+            --darker-bg: #050811;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Common Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .neon-accent {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hologram-btn {
+            position: relative;
+            background: linear-gradient(45deg, transparent 50%, rgba(0, 243, 255, 0.1) 100%);
+            border: 1px solid var(--neon-blue);
+            color: var(--text-primary);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hologram-btn:hover {
+            background: linear-gradient(45deg, rgba(0, 243, 255, 0.2) 0%, rgba(185, 103, 255, 0.2) 100%);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-glow {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .hologram-btn:hover .btn-glow {
+            left: 100%;
+        }
+
+        .btn-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Landing Page */
+        .hero-section {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .glowing-orb {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--neon-blue) 0%, transparent 70%);
+            opacity: 0.1;
+            filter: blur(40px);
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.15; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .futuristic-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 243, 255, 0.5); }
+            to { text-shadow: 0 0 30px rgba(185, 103, 255, 0.7), 0 0 40px rgba(255, 42, 109, 0.4); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .pulse-ring {
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: ringPulse 3s ease-out infinite;
+        }
+
+        @keyframes ringPulse {
+            0% { width: 120px; height: 120px; opacity: 1; }
+            100% { width: 300px; height: 300px; opacity: 0; }
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Page Navigation */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:valid + label {
+            top: -0.5rem;
+            left: 0.5rem;
+            font-size: 0.8rem;
+            background: var(--dark-bg);
+            padding: 0 0.5rem;
+            color: var(--neon-blue);
+        }
+
+        .input-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            transition: width 0.3s ease;
+        }
+
+        .input-group input:focus ~ .input-glow {
+            width: 100%;
+        }
+
+        .login-btn {
+            position: relative;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.4);
+        }
+
+        /* Dashboard */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            background: var(--dark-bg);
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--glass-bg);
+            border-right: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .ai-avatar {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-avatar i {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 2;
+            position: relative;
+        }
+
+        .avatar-pulse {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            opacity: 0.2;
+            animation: avatarPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1.5rem 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: var(--neon-blue);
+        }
+
+        .nav-item.active {
+            color: var(--neon-blue);
+            background: rgba(0, 243, 255, 0.1);
+            border-left-color: var(--neon-blue);
+        }
+
+        .nav-item i {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item.logout {
+            color: var(--neon-pink);
+        }
+
+        .sidebar-footer {
+            padding: 1rem 0;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .dashboard-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--darker-bg);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .dashboard-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .student-name {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-bell {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .notification-bell:hover {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-blue);
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--neon-blue);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--glass-bg) 0%, rgba(0, 243, 255, 0.1) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--neon-blue), transparent);
+            animation: rotate 10s linear infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.2);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .recent-activity {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background: rgba(0, 243, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            display: flex;
+            min-height: 100vh;
+            background: var(--dark-bg);
+        }
+
+        .chat-sidebar {
+            width: 320px;
+            background: var(--glass-bg);
+            border-right: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .chat-history {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .history-item.active {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+        }
+
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .quick-questions {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .question-chips {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .question-chip {
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .question-chip:hover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: var(--neon-blue);
+            transform: translateY(-2px);
+        }
+
+        .chat-main {
+            flex: 1;
+            margin-left: 320px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background: var(--darker-bg);
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-partner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .partner-avatar {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .partner-avatar .avatar-pulse {
+            width: 50px;
+            height: 50px;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-blue);
+            border-color: var(--neon-blue);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            max-width: 80%;
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .user-message .message-avatar {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+        }
+
+        .message-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .bot-message .message-content {
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message .message-content {
+            border-bottom-right-radius: 5px;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1) 0%, rgba(185, 103, 255, 0.1) 100%);
+        }
+
+        .message-time {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            text-align: right;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 2rem 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .typing-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .typing-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            border-bottom-left-radius: 5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            animation: typingBounce 1.4s ease-in-out infinite both;
+        }
+
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .chat-input-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .input-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .chat-input-wrapper input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .send-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+
+        /* Upload Page */
+        .upload-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .upload-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--glass-border);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .upload-area:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .file-types {
+            font-size: 0.9rem;
+            color: var(--neon-blue) !important;
+        }
+
+        .upload-progress {
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--glass-border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .uploaded-files h3 {
+            margin-bottom: 1rem;
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .file-action-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-info {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            height: fit-content;
+        }
+
+        .info-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-step {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* University Info */
+        .university-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .info-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .department-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .department-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.2);
+        }
+
+        .dept-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .dept-stats {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .facility-card {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .facility-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .calendar-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .calendar-event {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .event-date {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 10px;
+            padding: 0.5rem;
+            min-width: 60px;
+            color: white;
+            text-align: center;
+        }
+
+        .campus-map {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.05) 0%, rgba(185, 103, 255, 0.05) 100%);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .futuristic-title {
+                font-size: 3rem;
+            }
+            
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .dashboard-main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .chat-container {
+                flex-direction: column;
+            }
+            
+            .chat-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .chat-main {
+                margin-left: 0;
+            }
+            
+            .upload-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="container">
+            <div class="hero-section">
+                <div class="glowing-orb"></div>
+                <div class="hero-content">
+                    <h1 class="futuristic-title">UNI<span class="neon-accent">BOT</span></h1>
+                    <p class="tagline">Your Futuristic AI University Assistant</p>
+                    <div class="pulse-ring"></div>
+                    <button class="hologram-btn" onclick="showPage('login-page')">
+                        <span class="btn-text">BEGIN JOURNEY</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fas fa-comment-dots"></i></div>
+                    <h3>AI Chat Assistant</h3>
+                    <p>Get instant answers to all your university questions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3>Document Upload</h3>
+                    <p>Upload and analyze your academic documents</p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fas fa-university"></i></div>
+                    <h3>University Info</h3>
+                    <p>Access all campus information in one place</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <div class="login-glass">
+                <div class="login-header">
+                    <h1>UNI<span class="neon-accent">BOT</span></h1>
+                    <p>Access Your AI Assistant</p>
+                </div>
+                
+                <form class="login-form" id="loginForm">
+                    <div class="input-group">
+                        <input type="email" id="email" required>
+                        <label for="email">University Email</label>
+                        <div class="input-glow"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" id="password" required>
+                        <label for="password">Password</label>
+                        <div class="input-glow"></div>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <span class="btn-text">AUTHENTICATE</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-page" class="page">
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="ai-avatar">
+                        <div class="avatar-pulse"></div>
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>UNI<span class="neon-accent">BOT</span></h2>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <div class="nav-item active" onclick="showPage('chat-page')">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Chat With UniBot</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('upload-page')">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload Documents</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('university-page')">
+                        <i class="fas fa-university"></i>
+                        <span>University Info</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Academic Calendar</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-building"></i>
+                        <span>Departments</span>
+                    </div>
+                    <div class="nav-item">
+                        <i class="fas fa-info-circle"></i>
+                        <span>About UniBot</span>
+                    </div>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="nav-item logout" onclick="showPage('landing-page')">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="dashboard-main">
+                <header class="dashboard-header">
+                    <h1>Welcome, <span class="student-name">Alex Johnson</span></h1>
+                    <div class="header-actions">
+                        <div class="notification-bell">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-dot"></span>
+                        </div>
+                        <div class="user-avatar">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="dashboard-content">
+                    <div class="welcome-card">
+                        <div class="card-glow"></div>
+                        <h2>Ready to Begin?</h2>
+                        <p>Your AI assistant is online and ready to help with all your university needs.</p>
+                        <button class="hologram-btn start-chat-btn" onclick="showPage('chat-page')">
+                            <span class="btn-text">START CHAT WITH UNIBOT</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                    
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>5</h3>
+                                <p>Active Courses</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>3</h3>
+                                <p>Pending Assignments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>2</h3>
+                                <p>Upcoming Events</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-comment"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p>Asked about exam schedule</p>
+                                    <span>2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-file-upload"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p>Uploaded assignment document</p>
+                                    <span>Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <p>Searched for library hours</p>
+                                    <span>2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Chat Page -->
+    <div id="chat-page" class="page">
+        <div class="chat-container">
+            <aside class="chat-sidebar">
+                <div class="sidebar-header">
+                    <div class="ai-avatar">
+                        <div class="avatar-pulse"></div>
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>UNI<span class="neon-accent">BOT</span></h2>
+                </div>
+                
+                <div class="chat-history">
+                    <h3>Recent Chats</h3>
+                    <div class="history-list">
+                        <div class="history-item active">
+                            <div class="history-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="history-details">
+                                <p>Today's Conversation</p>
+                                <span>Just now</span>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="history-details">
+                                <p>Course Registration</p>
+                                <span>Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-questions">
+                    <h3>Quick Questions</h3>
+                    <div class="question-chips">
+                        <div class="question-chip" data-question="What are the library hours?">
+                            Library Hours
+                        </div>
+                        <div class="question-chip" data-question="When is the next exam?">
+                            Exam Schedule
+                        </div>
+                        <div class="question-chip" data-question="How do I register for courses?">
+                            Course Registration
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="nav-item" onclick="showPage('dashboard-page')">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Dashboard</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="chat-main">
+                <header class="chat-header">
+                    <div class="chat-partner">
+                        <div class="partner-avatar">
+                            <div class="avatar-pulse"></div>
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="partner-info">
+                            <h2>UNIbot</h2>
+                            <p>Online • Ready to assist</p>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" title="Clear Chat" onclick="clearChat()">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </header>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm UNIbot, your AI university assistant. How can I help you today?</p>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="typing-content">
+                        <p>UNIbot is thinking...</p>
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-actions">
+                        <button class="input-action-btn" title="Attach File">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Type your message to UNIbot...">
+                        <div class="input-glow"></div>
+                    </div>
+                    <button class="send-btn" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Upload Page -->
+    <div id="upload-page" class="page">
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="ai-avatar">
+                        <div class="avatar-pulse"></div>
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>UNI<span class="neon-accent">BOT</span></h2>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <div class="nav-item" onclick="showPage('chat-page')">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Chat With UniBot</span>
+                    </div>
+                    <div class="nav-item active">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload Documents</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('university-page')">
+                        <i class="fas fa-university"></i>
+                        <span>University Info</span>
+                    </div>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="nav-item" onclick="showPage('dashboard-page')">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Dashboard</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="dashboard-main">
+                <header class="dashboard-header">
+                    <h1>Document Upload</h1>
+                    <div class="header-actions">
+                        <div class="notification-bell">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-dot"></span>
+                        </div>
+                        <div class="user-avatar">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar">
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="upload-content">
+                    <div class="upload-card">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Upload Your Documents</h3>
+                            <p>Drag & drop files here or click to browse</p>
+                            <p class="file-types">Supported: PDF, DOC, DOCX, JPG, PNG</p>
+                            <input type="file" id="fileInput" multiple style="display: none;">
+                        </div>
+                        
+                        <div class="upload-progress" id="uploadProgress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="progress-text" id="progressText">Uploading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-info">
+                        <h3>How It Works</h3>
+                        <div class="info-steps">
+                            <div class="info-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload Document</h4>
+                                    <p>Upload your academic documents, assignments, or notes</p>
+                                </div>
+                            </div>
+                            <div class="info-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>AI Analysis</h4>
+                                    <p>UNIbot will analyze and extract key information</p>
+                                </div>
+                            </div>
+                            <div class="info-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Get Assistance</h4>
+                                    <p>Ask questions about your documents and get AI-powered help</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- University Info Page -->
+    <div id="university-page" class="page">
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="ai-avatar">
+                        <div class="avatar-pulse"></div>
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>UNI<span class="neon-accent">BOT</span></h2>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <div class="nav-item" onclick="showPage('chat-page')">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Chat With UniBot</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('upload-page')">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload Documents</span>
+                    </div>
+                    <div class="nav-item active">
+                        <i class="fas fa-university"></i>
+                        <span>University Info</span>
+                    </div>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="nav-item" onclick="showPage('dashboard-page')">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Dashboard</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="dashboard-main">
+                <header class="dashboard-header">
+                    <h1>University Information</h1>
+                </header>
+                
+                <div class="university-content">
+                    <div class="info-section">
+                        <h2>Departments & Programs</h2>
+                        <div class="departments-grid">
+                            <div class="department-card">
+                                <div class="dept-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <h3>Computer Science</h3>
+                                <p>BS, MS, and PhD programs in cutting-edge technology</p>
+                                <div class="dept-stats">
+                                    <span>24 Faculty</span>
+                                    <span>580 Students</span>
+                                </div>
+                            </div>
+                            <div class="department-card">
+                                <div class="dept-icon">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <h3>Engineering</h3>
+                                <p>Mechanical, Electrical, Civil and Chemical Engineering</p>
+                                <div class="dept-stats">
+                                    <span>32 Faculty</span>
+                                    <span>720 Students</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h2>Campus Facilities</h2>
+                        <div class="facilities-grid">
+                            <div class="facility-card">
+                                <div class="facility-image">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="facility-info">
+                                    <h3>Central Library</h3>
+                                    <p>Open 7AM - 11PM • 500,000+ volumes</p>
+                                </div>
+                            </div>
+                            <div class="facility-card">
+                                <div class="facility-image">
+                                    <i class="fas fa-dumbbell"></i>
+                                </div>
+                                <div class="facility-info">
+                                    <h3>Sports Complex</h3>
+                                    <p>Open 6AM - 10PM • Gym, Pool, Courts</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Login Functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simulate login
+            const loginBtn = document.querySelector('.login-btn');
+            const originalText = loginBtn.querySelector('.btn-text').textContent;
+            
+            loginBtn.querySelector('.btn-text').textContent = 'AUTHENTICATING...';
+            loginBtn.disabled = true;
+            
+            setTimeout(() => {
+                showPage('dashboard-page');
+                loginBtn.querySelector('.btn-text').textContent = originalText;
+                loginBtn.disabled = false;
+            }, 1500);
+        });
+
+        // Chat Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendButton = document.getElementById('sendButton');
+            const typingIndicator = document.getElementById('typingIndicator');
+            
+            // Quick question chips
+            document.querySelectorAll('.question-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    chatInput.value = question;
+                    chatInput.focus();
+                });
+            });
+            
+            // Send message
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message === '') return;
+                
+                addMessage(message, 'user');
+                chatInput.value = '';
+                
+                showTypingIndicator();
+                
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    generateAIResponse(message);
+                }, 1500);
+            }
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="fas fa-${sender === 'user' ? 'user' : 'robot'}"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>${text}</p>
+                        <span class="message-time">${getCurrentTime()}</span>
+                    </div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function showTypingIndicator() {
+                typingIndicator.style.display = 'flex';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function hideTypingIndicator() {
+                typingIndicator.style.display = 'none';
+            }
+            
+            function generateAIResponse(userMessage) {
+                const response = askUniBot(userMessage);
+                addMessage(response, 'bot');
+            }
+            
+            function clearChat() {
+                const messages = chatMessages.querySelectorAll('.message');
+                for (let i = 1; i < messages.length; i++) {
+                    chatMessages.removeChild(messages[i]);
+                }
+            }
+            
+            function getCurrentTime() {
+                const now = new Date();
+                return now.getHours().toString().padStart(2, '0') + ':' + 
+                       now.getMinutes().toString().padStart(2, '0');
+            }
+            
+            window.clearChat = clearChat;
+        });
+
+        // AI Response System
+        function askUniBot(message) {
+            const responses = {
+                'admission': "The admission process begins in January. You'll need transcripts, recommendation letters, and a personal statement. Deadline is March 31st.",
+                'fee': "Undergraduate: $15,000-$25,000/year. Graduate: $20,000-$35,000/year. Financial aid available.",
+                'department': "We have Computer Science, Engineering, Medical Sciences, Law & Business, Arts & Humanities, and Natural Sciences.",
+                'course': "Popular courses include AI, Data Science, Mechanical Engineering, Business Administration, and Biomedical Sciences.",
+                'exam': "Midterms in October/March, finals in December/May. Check student portal for your schedule.",
+                'hostel': "Applications open in May. Various room types available from single rooms to shared apartments.",
+                'scholarship': "Merit-based, need-based, and sports scholarships available. Deadline: February 15th.",
+                'campus': "200-acre campus with library, sports complex, student center. Tours: Weekdays 10AM & 2PM.",
+                'library': "Open 7AM-11PM weekdays, 9AM-9PM weekends. 500,000+ volumes and study rooms available.",
+                'default': "I'm UNIbot, your university assistant! Ask me about admissions, courses, campus facilities, or academic calendar."
+            };
+            
+            const lowerMessage = message.toLowerCase();
+            for (const [keyword, response] of Object.entries(responses)) {
+                if (lowerMessage.includes(keyword)) return response;
+            }
+            return responses.default;
+        }
+
+        // Upload Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            if (uploadArea && fileInput) {
+                uploadArea.addEventListener('click', () => fileInput.click());
+                
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = 'var(--neon-blue)';
+                    uploadArea.style.background = 'rgba(0, 243, 255, 0.05)';
+                });
+                
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.style.borderColor = 'var(--glass-border)';
+                    uploadArea.style.background = 'transparent';
+                });
+                
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = 'var(--glass-border)';
+                    uploadArea.style.background = 'transparent';
+                    handleFiles(e.dataTransfer.files);
+                });
+                
+                fileInput.addEventListener('change', function() {
+                    handleFiles(this.files);
+                });
+            }
+            
+            function handleFiles(files) {
+                if (files.length === 0) return;
+                
+                const uploadProgress = document.getElementById('uploadProgress');
+                const progressFill = document.getElementById('progressFill');
+                const progressText = document.getElementById('progressText');
+                
+                uploadProgress.style.display = 'block';
+                
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 10;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        progressText.textContent = 'Upload Complete!';
+                        
+                        setTimeout(() => {
+                            showUploadSuccess(files[0].name);
+                            uploadProgress.style.display = 'none';
+                            progressFill.style.width = '0%';
+                        }, 1000);
+                    }
+                    
+                    progressFill.style.width = progress + '%';
+                    progressText.textContent = `Uploading... ${Math.round(progress)}%`;
+                }, 200);
+            }
+            
+            function showUploadSuccess(filename) {
+                const notification = document.createElement('div');
+                notification.innerHTML = `
+                    <div style="position:fixed; top:20px; right:20px; background:var(--glass-bg); border:1px solid var(--neon-blue); border-radius:10px; padding:1rem; display:flex; align-items:center; gap:1rem; backdrop-filter:blur(10px); z-index:1000; animation:slideIn 0.3s ease;">
+                        <div style="width:30px; height:30px; border-radius:50%; background:var(--neon-blue); color:white; display:flex; align-items:center; justify-content:center; font-weight:bold;">✓</div>
+                        <div>
+                            <h4 style="margin-bottom:0.2rem; color:var(--neon-blue);">Upload Successful!</h4>
+                            <p style="color:var(--text-secondary); font-size:0.9rem;">${filename} uploaded successfully.</p>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        });
+
+        // Add CSS for upload notification animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
